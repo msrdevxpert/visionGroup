@@ -21,8 +21,12 @@ export async function generateStaticParams() {
 }
 
 
-export default function ProjectDetailsPage(props: any) {
-  const { params } = props as { params: { id: string } };
+export default async function ProjectDetailsPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
 
   const url = "/images/ProjectForAgri.mp4";
 
@@ -31,7 +35,7 @@ export default function ProjectDetailsPage(props: any) {
       <Navbar />
       <Banner title="Project Details" bgImage="VisonGroupProjectIdBanner.jpg" />
 
-      <Details id={params.id} type="main" url={url} />
+      <Details id={id} type="main" url={url} />
 
       <BrandSlider />
     </>

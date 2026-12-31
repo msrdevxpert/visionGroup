@@ -26,8 +26,12 @@ export async function generateStaticParams() {
 }
 
 // ⭐ Page receives params (NO "use client")
-export default function CertificationDetailsPage(props: any) {
-  const { params } = props as { params: { id: string } };
+export default async function CertificationDetailsPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
 
   return (
     <>
@@ -37,7 +41,7 @@ export default function CertificationDetailsPage(props: any) {
         bgImage="CertificateDetailsBanner.jpg"
       />
 
-      <Details certificateId={params.id} />
+      <Details certificateId={id} />
 
       <BrandSlider />
     </>

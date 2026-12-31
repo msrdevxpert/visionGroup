@@ -17,12 +17,13 @@ export const dynamicParams = true;
 //   }));
 // }
 
-const CareerDetailsPage = async ({ params }: any) => {
+const CareerDetailsPage = async ({ params }: { params: Promise<{ id: string }> }) => {
+  const { id } = await params;
   return (
     <>
       <Navbar />
       <Banner title="Career Details" bgImage="CertificateDetailsBanner.jpg" />
-      <CareerDetails careerId={params.id} />
+      <CareerDetails careerId={id} />
       <BrandSlider />
     </>
   );
