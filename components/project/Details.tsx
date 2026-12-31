@@ -1,5 +1,4 @@
 "use client";
-import { useParams } from "next/navigation";
 import projectDetailsVideo from "@/public/images/project-details-video.webp";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,20 +19,18 @@ type Project = {
   createdAt: string;
 };
 
-const Details = ({ type, url }: { type: string; url: string }) => {
+const Details = ({ id, type, url }: { id: string; type: string, url:string }) => {
   const [open, setOpen] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
   const [moreProjects, setMoreProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
 console.log(type);
- const params = useParams<{ id: string }>();
 
-  const id = params?.id;
   // 🔹 Main project
   useEffect(() => {
     if (!id) return;
 
-    fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/unified/project?id=${id}`)
+    fetch(`https://visiongreen-production.up.railway.app/api/v1/unified/project?id=${id}`)
       .then((res) => res.json())
       .then((res) => {
         setProject(res?.data || null);
@@ -44,7 +41,7 @@ console.log(type);
 
   // 🔹 More projects
   useEffect(() => {
-    let url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/unified/projects`;
+    let url = "https://visiongreen-production.up.railway.app/api/v1/unified/projects";
 
     if (type && type !== "main") {
       url += `?type=${type}`;
@@ -187,7 +184,7 @@ console.log(type);
       <CommonModal
   open={open}
   onClose={() => setOpen(false)}
-  videoId=""
+  videoId="LTsxOzNdbRQ"
   local={type === "agri" ? "Y" : "N"}
   url={type !== "main" ? url : ""} // ✅ pass string directly
 />

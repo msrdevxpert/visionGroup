@@ -35,7 +35,7 @@ const team = json.data || [];
 
   return (
     <section className={`services experts ${cls}`} id="experts">
-      <div className="container">
+      <div className="container" style={{marginBottom:"8%"}}>
         <div className="row align-items-end g-4 section-title">
           <div className="col-lg-6">
             <h2 className="mb-3 fade_up_anim">Meet the Solar Specialists</h2>

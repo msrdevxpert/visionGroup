@@ -69,26 +69,18 @@ const Experts = () => {
         {loading && <p className="text-white">Loading Experts...</p>}
 
         <Swiper
-          loop
-          autoplay
-          modules={[Navigation, Autoplay]}
-          navigation={{
-            nextEl: ".expert-next",
-            prevEl: ".expert-prev",
-          }}
-          breakpoints={{
-            320: {
-              slidesPerView: 1,
-            },
-            768: {
-              slidesPerView: 2,
-              spaceBetween: 24,
-            },
-            1200: {
-              slidesPerView: 3,
-              spaceBetween: 24,
-            },
-          }}
+         loop
+            autoplay
+            modules={[Navigation, Autoplay]}
+            navigation={{
+              nextEl: ".expert-next",
+              prevEl: ".expert-prev",
+            }}
+            breakpoints={{
+              320: { slidesPerView: 1 },
+              768: { slidesPerView: 2, spaceBetween: 24 },
+              1200: { slidesPerView: 3, spaceBetween: 24 },
+            }}
           className="swiper expertSwiper"
         >
           {experts.map((expert, index) => (

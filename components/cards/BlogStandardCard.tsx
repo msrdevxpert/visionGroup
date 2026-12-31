@@ -16,7 +16,14 @@ const BlogStandardCard = ({ id, alt, author, date, description, imageSrc, time, 
   return (
     <div className="blog-standard">
       <div className="reveal reveal--right reveal--overlay overflow-hidden">
-        <Image src={imageSrc} className="w-100" alt={alt} />
+<div style={{ position: "relative", width: "100%", height: 300 }}>
+  <Image
+    src={imageSrc || "/fallback.jpg"}
+    alt={alt}
+    fill
+    style={{ objectFit: "cover" }}
+  />
+</div>
       </div>
       <div className="blog-content">
         <ul className="list-unstyled p-0 mt-4 d-flex align-items-center gap-3 flex-wrap">

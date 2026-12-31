@@ -18,7 +18,8 @@ const BlogGridCard: React.FC<BlogCardProps> = ({ id, imgSrc, date, title, descri
     <div className="blog-grid">
       <div className="blog-img">
         <div className="reveal reveal--right reveal--overlay overflow-hidden">
-          <Image src={imgSrc} className="w-100" alt={title} />
+          <Image src={imgSrc}   width={600}
+  height={400} className="w-100" alt={title} />
         </div>
         <div className="date">
           <h3>{date.day}</h3>

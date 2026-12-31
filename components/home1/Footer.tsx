@@ -4,7 +4,19 @@ import Xlogo from "@/public/images/X Logo.png";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 const Footer = () => {
+  const pathname = usePathname() || "/";
+const firstSegment = pathname.split("/").filter(Boolean)[0] || "";
+
+const websitePaths = ["solar", "agriculture", "civil"];
+
+const basePath = websitePaths.includes(firstSegment)
+  ? `/${firstSegment}`
+  : "";
+
+const getPath = (path: string) => `${basePath}${path}`;
+const homePath = basePath || "/";
    const [formData, setFormData] = useState({
     email: "",
     name: "",
@@ -25,13 +37,13 @@ const Footer = () => {
 
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/newsletter/subscribe`,
+        `${process.env.NEXT_PUBLIC_API_URL}/newsletter/subscribe`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             email: formData.email,
-            name: "", // optional
+            name: formData.name || undefined, // optional
           }),
         }
       );
@@ -61,7 +73,7 @@ const Footer = () => {
                   <p className="mb-3 mb-xl-4 fade_up_anim" data-delay=".3">
                     Ready to embrace the power of the sun? Take the first step towards a sustainable future by switching to solar energy. Here is it start now!
                   </p>
-                  <Link href="/contact-us" className="black-btn">
+                  <Link href={getPath("/contact")} className="black-btn">
                     Contact Us <i className="ti ti-arrow-up-right"></i>
                   </Link>
                 </div>
@@ -112,19 +124,19 @@ const Footer = () => {
                 <h3 className="text-white pb-3">Quik Link</h3>
                 <ul className="contact list-unstyled quick-link">
                   <li>
-                    <Link href="/about-us">About us</Link>
+                    <Link href={getPath("/about-us")}>About us</Link>
                   </li>
                   <li>
-                    <Link href="/services">Services</Link>
+                    <Link href={getPath("/services")}>Services</Link>
                   </li>
                   <li>
-                    <Link href="/projects">Projects</Link>
+                    <Link href={getPath("/projects")}>Projects</Link>
                   </li>
                   <li>
-                    <Link href="/blog-grid">Blog</Link>
+                    <Link href={getPath("/blogs")}>Blog</Link>
                   </li>
                   <li>
-                    <Link href="/contact-us">Contact us</Link>
+                    <Link href={getPath("/contact")}>Contact us</Link>
                   </li>
                 </ul>
               </div>
@@ -141,7 +153,9 @@ const Footer = () => {
                       <a href="tel:(+91)7601955124" className="text-white">
                         (+91) 7601955124,
                       </a>
-                      
+                      {/* <a href="tel:(+91)7601955124" className="text-white">
+                        (+91) 7601955124
+                      </a> */}
                     </div>
                   </li>
                   <li className="contact-item">
@@ -150,9 +164,11 @@ const Footer = () => {
                     </div>
                     <div className="d-flex flex-column gap-1">
                       <a href="mailto:info@groupvision.co.in" className="text-white">
-                        http://www.info@groupvision.co.in,
+                        info@groupvision.co.in
                       </a>
-                      
+                      {/* <a href="mailto:info@example.com" className="text-white">
+                        info@example.com
+                      </a> */}
                     </div>
                   </li>
                   <li className="contact-item">
@@ -160,7 +176,7 @@ const Footer = () => {
                       <i className="ti ti-map-pin-search"></i>
                     </div>
                     <div className="d-flex flex-column gap-1">
-                      <p className="text-white">Plot No.676/3326, 4th Floor, South Side,mouza-lingipur,<br/> Sisupalgarh, Khorda, Lingaraj, Orissa, India, 751 002</p>
+                      <p className="text-white">Plot No. 676/3326, 4th Floor, South Side, Mouza-Lingipur,<br/> Sisupalgarh, Khorda, Lingaraj, Odisha, India, 751 002</p>
                     </div>
                   </li>
                 </ul>
@@ -200,8 +216,10 @@ const Footer = () => {
                   Copyright © <a href="www.visionoriginn.com">VisionGroup</a> All rights reserved.
                 </p>
                 <ul className="list-unstyled d-flex flex-wrap align-items-center mb-0 ps-0 gap-2">
-                                   <li><span className="text-white d-flex">Designed & Developed by  <Image src={Xlogo||"MSR DevXpert"} alt="MSR devXpert" className="ms-2 msrLogo"  />&nbsp;&nbsp;<a href="https://www.msrdevxpert.com/" target="_blank" rel="noopener noreferrer" className="text-white">MSR devXpert</a></span></li>
-
+                  {/* <li>
+                    
+                  </li> */}
+                  <li><span className="text-white d-flex">Designed & Developed by  <Image src={Xlogo||"gr"} alt="MSR devXpert" className="ms-2 msrLogo"  />&nbsp;&nbsp;<a href="https://www.msrdevxpert.com/" target="_blank" rel="noopener noreferrer" className="text-white">MSR devXpert</a></span></li>
                   {/* <li>
                     <a href="#" className="text-white">
                       Privacy Policy

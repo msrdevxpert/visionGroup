@@ -50,7 +50,7 @@ export default function BlogAdmin() {
     rowData: Blog | null;
   }>({ open: false, mode: 0, rowData: null });
 
-  const API = `${process.env.NEXT_PUBLIC_API_BASE_URL}/blog`;
+  const API = "https://visiongreen-production.up.railway.app/api/v1/blog";
 
   // Load auth token
   useEffect(() => {

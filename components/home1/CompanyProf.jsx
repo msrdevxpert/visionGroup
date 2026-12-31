@@ -79,21 +79,22 @@ const CompanyProfile = () => {
             nextEl: ".profile-next",
             prevEl: ".profile-prev",
           }}
-          loop={true}
-          autoplay={true}
-          modules={[Navigation, Autoplay]}
-          breakpoints={{
-            320: { slidesPerView: 1 },
-            768: { slidesPerView: 2, spaceBetween: 24 },
-            1200: { slidesPerView: 3, spaceBetween: 24 },
-          }}
+         loop
+            autoplay
+            modules={[Navigation, Autoplay]}
+          
+            breakpoints={{
+              320: { slidesPerView: 1 },
+              768: { slidesPerView: 2, spaceBetween: 24 },
+              1200: { slidesPerView: 3, spaceBetween: 24 },
+            }}
           className="swiper ProfileSwiper"
         >
           {companyProfileData.map((item) => (
             <SwiperSlide key={item.id}>
               <div className="service-card">
                 <Image
-                  src={item.image || "Company Profile image"}
+                  src={item.image}
                   alt={item.title}
                   width={400}
                   height={300}

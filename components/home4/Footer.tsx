@@ -1,10 +1,23 @@
 "use client";
 
 import LogoBlack from "@/public/images/visionGroupLogo.png";
+import Xlogo from "@/public/images/X Logo.png";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 const Footer = () => {
+  const pathname = usePathname() || "/";
+const firstSegment = pathname.split("/").filter(Boolean)[0] || "";
+
+const websitePaths = ["solar", "agriculture", "civil"];
+
+const basePath = websitePaths.includes(firstSegment)
+  ? `/${firstSegment}`
+  : "";
+
+const getPath = (path: string) => `${basePath}${path}`;
+const homePath = basePath || "/";
    const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -129,16 +142,16 @@ const Footer = () => {
                         <Link href="/"> Home</Link>
                       </li>
                       <li>
-                        <Link href="/about-us"> About Us</Link>
+                        <Link href={getPath("/about-us")}> About Us</Link>
                       </li>
                       <li>
-                        <Link href="/services"> Service</Link>
+                        <Link href={getPath("/services")}> Service</Link>
                       </li>
                       <li>
-                        <Link href="/blog-standard"> Blog</Link>
+                        <Link href={getPath("/blogs")}> Blog</Link>
                       </li>
                       <li>
-                        <Link href="/contact-us"> Contact us</Link>
+                        <Link href={getPath("/contact")}>Contact us</Link>
                       </li>
                     </ul>
                   </div>
@@ -152,13 +165,13 @@ const Footer = () => {
                         <Link href="/about-us"> Project Details</Link>
                       </li> */}
                       <li>
-                        <Link href="/services"> Blog</Link>
+                        <Link href={getPath("/blogs")}> Blog</Link>
                       </li>
                       <li>
-                        <Link href="/blog-standard"> Faqs</Link>
+                        <Link href={getPath("/faqs")}> Faqs</Link>
                       </li>
                       <li>
-                        <Link href="/contact-us"> Contact us</Link>
+                        <Link href={getPath("/contact")}> Contact us</Link>
                       </li>
                     </ul>
                   </div>
@@ -166,7 +179,7 @@ const Footer = () => {
                     <h4 className="mb-4 text-n500">Shop</h4>
                     <ul className="navigation-links">
                       <li>
-                        <Link href="/"> Products</Link>
+                        <Link href={getPath("/products")}> Products</Link>
                       </li>
                       {/* <li>
                         <Link href="/about-us"> Product Details</Link>
@@ -191,8 +204,8 @@ const Footer = () => {
                             <i className="ti ti-phone-call"></i>
                           </div>
                           <div className="d-flex flex-column gap-1">
-                            <a href="tel:(808)555-0111">(808) 555-0111,</a>
-                            <a href="tel:(808)555-0111">(302) 555-0107</a>
+                            <a href="tel:(+91) 7601955124">(+91) 7601955124</a>
+                            {/* <a href="tel:(808)555-0111">(302) 555-0107</a> */}
                           </div>
                         </li>
                         <li className="contact-item">
@@ -200,8 +213,8 @@ const Footer = () => {
                             <i className="ti ti-mail"></i>
                           </div>
                           <div className="d-flex flex-column gap-1">
-                            <a href="mailto:info@example.com">info@example.com,</a>
-                            <a href="mailto:info@example.com">info@example.com</a>
+                            <a href="mailto:info@groupvision.co.in">http://www.info@groupvision.co.in</a>
+                            {/* <a href="mailto:info@example.com">info@example.com</a> */}
                           </div>
                         </li>
                         <li className="contact-item">
@@ -209,7 +222,7 @@ const Footer = () => {
                             <i className="ti ti-map-pin-search"></i>
                           </div>
                           <div className="d-flex flex-column gap-1">
-                            <p>3605 Parker Rd.</p>
+                            <p>Plot No. 676/3326, 4th Floor, South Side, Mouza-Lingipur,<br/> Sisupalgarh,  Khorda, Lingaraj, Odisha, India, 751 002</p>
                             <p>3890 Poplar Dr.</p>
                           </div>
                         </li>
@@ -229,15 +242,8 @@ const Footer = () => {
               All rights reserved.
             </p>
             <ul className="list-unstyled d-flex flex-wrap align-items-center mb-0 ps-0 gap-2">
-              <li>
-                <a href="#">Privacy Policy</a>
-              </li>
-              <li className="text-sm d-none d-sm-block">
-                <i className="ti ti-point-filled"></i>
-              </li>
-              <li>
-                <a href="#">Terms of Service</a>
-              </li>
+                               <li><span className="text-white d-flex">Designed & Developed by  <Image src={Xlogo||"gr"} alt="MSR devXpert" className="ms-2 msrLogo"  /><a href="https://www.msrdevxpert.com/" target="_blank" rel="noopener noreferrer" className="text-white">MSR devXpert</a></span></li>
+
             </ul>
           </div>
         </div>

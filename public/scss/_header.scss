@@ -13,7 +13,7 @@
     animation-duration: 1s;
     box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
   }
-  padding: 8px 8px;
+  padding: 12px 8px;
   @media (min-width: 992px) {
     padding: 8px;
   }
@@ -26,7 +26,7 @@
   &.index-2 {
     padding: 12px;
     @media (min-width: 1400px) {
-      padding: 2px 12px;
+      padding: 16px 12px;
       .menu {
         gap: 24px;
       }
@@ -51,12 +51,12 @@
   .menu {
     display: none; 
     padding: 20px;
-    gap: 30px;
+    gap: 12px;
     @media (min-width: 992px) {
       display: flex;
     }
     @media (min-width: 1400px) {
-      gap: 48px;
+      gap: 24px;
     }
     li {
       display: flex;
@@ -222,7 +222,7 @@
 }
 @media (max-width: 1120px) {
   .imglogo {
-    width: 100px;
+    width: 70px;
   }
 }
 
@@ -230,7 +230,7 @@
 .left-sidebar {
   max-width: 400px;
   width: 100%;
-  background-color: #889791;
+  background-color: $bg2;
   position: fixed;
   top: 0;
   right: 0;

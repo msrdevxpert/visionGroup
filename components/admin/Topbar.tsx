@@ -17,7 +17,7 @@ export default function Topbar({ fullName, toggleSidebar }: TopbarProps) {
 
       // Call logout API
       await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/logout`,
+        "https://visiongreen-production.up.railway.app/api/v1/auth/logout",
         {
           method: "POST",
           headers: {
@@ -30,12 +30,12 @@ export default function Topbar({ fullName, toggleSidebar }: TopbarProps) {
       localStorage.removeItem("authToken");
       localStorage.removeItem("authLogin");
 
-      router.replace("/sign-in");
+      router.push("/sign-in");
     } catch (error) {
       console.error("Logout failed:", error);
       localStorage.removeItem("authToken");
       localStorage.removeItem("authLogin");
-      router.replace("/sign-in");
+      router.push("/login");
     }
   };
 

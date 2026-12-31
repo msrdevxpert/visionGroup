@@ -31,12 +31,11 @@ const Careers = () => {
 
 const pathname = usePathname();
 
-const buildCareerLink = (id: any) => {
-  console.log("35",id);
-  
+const buildCareerLink = (id: string) => {
   const segments = pathname.split("/").filter(Boolean);
   const cleaned = segments.filter(seg => seg !== "careers");
   const base = cleaned.length > 0 ? `/${cleaned[0]}` : "";
+  
   return `${base}/careers/${id}`;
 };
 

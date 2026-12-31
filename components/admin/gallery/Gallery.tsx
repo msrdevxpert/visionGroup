@@ -53,7 +53,7 @@ export default function GalleryAdmin() {
     rowData: GalleryItem | null;
   }>({ open: false, mode: 0, rowData: null });
 
-  const API = `${process.env.NEXT_PUBLIC_API_BASE_URL}/gallery`;
+  const API = "https://visiongreen-production.up.railway.app/api/v1/gallery";
 
   const loadData = async () => {
     try {

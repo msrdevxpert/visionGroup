@@ -27,7 +27,7 @@ const CareerDetailsPage = async ({ params }: any) => {
     <>
       <Navbar />
       <Banner title="Career Details" bgImage="CertificateDetailsBanner.jpg" />
-      <CareerDetails  />
+      <CareerDetails careerId={params.id} />
       <BrandSlider />
     </>
   );

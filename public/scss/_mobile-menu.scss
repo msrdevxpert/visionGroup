@@ -1,6 +1,6 @@
 /*============NAVBAR============*/
 .mobile-menu {
-  background-color: #889791;
+  background-color: $bg2;
   z-index: 22;
   position: fixed;
   top: 0;
@@ -33,7 +33,7 @@
       color: $n0;
       width: 100%;
       padding: 8px;
-      border: 1px solid rgba($color: #243b05a6, $alpha: 0.8);
+      border: 1px solid rgba($color: $primary, $alpha: 0.4);
       &.active {
         color: $primary;
       }

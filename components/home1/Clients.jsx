@@ -62,39 +62,32 @@ const Clients = () => {
           </div>
         </div>
 
-        <Swiper
-          loop
-          autoplay
-          modules={[Navigation, Autoplay]}
-          navigation={{
-            nextEl: ".client-next",
-            prevEl: ".client-prev",
-          }}
-          breakpoints={{
-            320: {
-              slidesPerView: 2,
-            },
-            768: {
-              slidesPerView: 3,
-              spaceBetween: 24,
-            },
-            1200: {
-              slidesPerView: 5,
-              spaceBetween: 24,
-            },
-          }}
-          className="swiper clientSwiper"
-        >
+       <Swiper
+  loop
+            autoplay
+            modules={[Navigation, Autoplay]}
+            navigation={{
+              nextEl: ".expert-next",
+              prevEl: ".expert-prev",
+            }}
+            breakpoints={{
+              320: { slidesPerView: 1 },
+              768: { slidesPerView: 2, spaceBetween: 24 },
+              1200: { slidesPerView: 3, spaceBetween: 24 },
+            }}
+  className="swiper clientSwiper"
+>
+
           {clientCards.map((client, index) => (
             <SwiperSlide key={index}>
-              {/* <a href={client.link} target="_blank" rel="noopener noreferrer"> */}
+             
                 <img
   src={client.image.src}
   alt="Client Logo"
   className="client-logo"
 />
 
-              {/* </a> */}
+             
             </SwiperSlide>
           ))}
         </Swiper>

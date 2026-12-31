@@ -52,7 +52,7 @@ export default function CertificationsAdmin() {
     rowData: Certification | null;
   }>({ open: false, mode: 0, rowData: null });
 
-  const API = `${process.env.NEXT_PUBLIC_API_BASE_URL}/certifications`;
+  const API = "https://visiongreen-production.up.railway.app/api/v1/certifications";
 
   const loadData = async () => {
     try {

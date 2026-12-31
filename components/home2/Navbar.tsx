@@ -247,7 +247,7 @@ console.log("path",cleanedPath);
               <Image src={logo} alt="" className="imglogo" />
               {/* VISIONSMART PLUS ENERGY PRIVATE LIMITED */}
             </Link>
-            <a className="align-items-center gap-2 d-none d-xl-flex outline-btn primary" href="tel:3165550116">
+            <a className="align-items-center gap-2 d-none d-xl-flex outline-btn numberborder" href="tel:+917601955124">
               <i className="ti ti-phone-call fs-4"></i>(+91) 7601955124
             </a>
             <ul className="mb-0 menu align-items-lg-center">

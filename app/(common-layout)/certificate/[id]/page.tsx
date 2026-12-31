@@ -35,7 +35,7 @@ export default function CertificationDetailsPage(
         title="Certification Details"
         bgImage="CertificateDetailsBanner.jpg"
       />
-      <Details  />
+      <Details certificateId={params.id} />
       <BrandSlider />
     </>
   );

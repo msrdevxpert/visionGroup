@@ -103,7 +103,7 @@ environmental stewardship in every project, and empowering a globally sustainabl
                 Our aim is to build strong and valued relationships with our customers
                 while providing dedication and customized solutions across all projects.
               </p>
-                <ul>
+              <ul>
                 <li style={{listStyle: "square"}}>Our primary aim at The Vision Group is to forge robust and valued relationships with our customers, treating 
 every project with the same high level of dedication and customization.</li>
 <li style={{listStyle: "square"}}>We ensure superior customer service supports our high-quality products and components. We strive to minimize 

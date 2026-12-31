@@ -54,6 +54,7 @@
       color: $bg2 !important;
     }
   }
+  
 }
 
 .primary-btn {
@@ -429,14 +430,13 @@
 .reveal {
   visibility: hidden;
   position: relative;
-  width: 90%;
+  width: 100%;
   height: 100%;
   overflow: visible;
   &.reveal--overlay {
     background-color: rgba($color: $bg2, $alpha: 0.4);
   }
 }
-// for testimonial 2(home 2)........
 .reveall {
   // visibility: hidden;
   position: relative;

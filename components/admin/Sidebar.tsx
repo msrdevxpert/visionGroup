@@ -14,7 +14,7 @@ export default function Sidebar({ isOpen, toggleSidebar }: SidebarProps) {
   const menu = [
     { name: "Dashboard", path: "/admin" },
     { name: "Users", path: "/admin/users" },
-    // { name: "Settings", path: "/admin/settings" },
+    { name: "Settings", path: "/admin/settings" },
     { name: "Projects", path: "/admin/projects" },
     { name: "Services", path: "/admin/services" },
     { name: "Team", path: "/admin/team" },
@@ -38,6 +38,7 @@ export default function Sidebar({ isOpen, toggleSidebar }: SidebarProps) {
 
       <aside className={`admin-sidebar ${isOpen ? "open" : ""}`}>
         <h2 className="logo">Admin</h2>
+        <hr></hr>
 
         <nav>
           {menu.map((item) => (

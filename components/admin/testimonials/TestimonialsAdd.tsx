@@ -277,7 +277,7 @@ const Testimonials_AddForm: React.FC<Props> = ({
     try {
       if (mode === 1) {
         await axios.post(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/admin/manage/testimonials`,
+          `https://visiongreen-production.up.railway.app/api/v1/admin/manage/testimonials`,
           payload,
           { headers }
         );
@@ -286,7 +286,7 @@ const Testimonials_AddForm: React.FC<Props> = ({
         resetForm();
       } else if (mode === 2) {
         await axios.put(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/admin/manage/testimonials/${testimonialData.testimonialId}`,
+          `https://visiongreen-production.up.railway.app/api/v1/admin/manage/testimonials/${testimonialData.testimonialId}`,
           payload,
           { headers }
         );
@@ -320,7 +320,7 @@ const Testimonials_AddForm: React.FC<Props> = ({
     if (!testimonialData?.testimonialId) return;
     try {
       await axios.delete(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/admin/manage/testimonials/${testimonialData.testimonialId}`,
+        `https://visiongreen-production.up.railway.app/api/v1/admin/manage/testimonials/${testimonialData.testimonialId}`,
         { headers }
       );
       setMsg("Testimonial deleted successfully!");

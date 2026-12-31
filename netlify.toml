@@ -5,10 +5,3 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
-
-# 👉 Add this part (do NOT remove anything above)
-[[headers]]
-  for = "/sitemap.xml"
-  [headers.values]
-    Content-Type = "application/xml"
-    Cache-Control = "no-cache, no-store, must-revalidate"

@@ -12,7 +12,11 @@ type Certification = {
   createdAt: string;
 };
 
-export default function CertificationDetails() {
+export default function CertificationDetails({
+  certificateId,
+}: {
+  certificateId: string;
+}) {
   const params = useParams();
   const id = params?.id as string;
   const [cert, setCert] = useState<Certification | null>(null);
@@ -22,7 +26,7 @@ export default function CertificationDetails() {
     if (!id) return;
 
     fetch(
-      `${process.env.NEXT_PUBLIC_API_BASE_URL}/certifications/${id}`
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/certifications/${certificateId}`
     )
       .then((res) => res.json())
       .then((res) => {

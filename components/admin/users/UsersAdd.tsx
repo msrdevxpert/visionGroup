@@ -114,7 +114,7 @@ export const Users_AddForm: React.FC<UsersAddFormProps> = ({
       // --------------------------------
       if (mode === 1) {
         await axios.post(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/admin/users`,
+          `https://visiongreen-production.up.railway.app/api/v1/admin/users`,
           formData,
           { headers }
         );
@@ -140,7 +140,7 @@ export const Users_AddForm: React.FC<UsersAddFormProps> = ({
         }
 
         await axios.put(
-          `${process.env.NEXT_PUBLIC_API_BASE_URL}/admin/users/${formData.id}`,
+          `https://visiongreen-production.up.railway.app/api/v1/admin/users/${formData.id}`,
           payload,
           { headers }
         );
@@ -178,7 +178,7 @@ export const Users_AddForm: React.FC<UsersAddFormProps> = ({
 
     try {
       await axios.delete(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/admin/users/${formData.id}`,
+        `https://visiongreen-production.up.railway.app/api/v1/admin/users/${formData.id}`,
         { headers }
       );
 

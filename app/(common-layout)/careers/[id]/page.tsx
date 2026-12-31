@@ -3,17 +3,29 @@ import Banner from "@/components/shared/Banner";
 import BrandSlider from "@/components/shared/BrandSlider";
 import Navbar from "@/components/shared/Navbar";
 
-export const dynamic = "force-dynamic";
+export const dynamicParams = true;
 
-const Page = ({ params }: { params: { id: string } }) => {
+// Generate static paths for SSG
+// export async function generateStaticParams() {
+//   const res = await fetch(
+//     `${process.env.NEXT_PUBLIC_API_BASE_URL}/careers`
+//   );
+//   const careers = await res.json();
+
+//   return careers.data.map((career: any) => ({
+//     id: career.id.toString(),
+//   }));
+// }
+
+const CareerDetailsPage = async ({ params }: any) => {
   return (
     <>
       <Navbar />
       <Banner title="Career Details" bgImage="CertificateDetailsBanner.jpg" />
-      <CareerDetails  />
+      <CareerDetails careerId={params.id} />
       <BrandSlider />
     </>
   );
 };
 
-export default Page;
+export default CareerDetailsPage;

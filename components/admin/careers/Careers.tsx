@@ -51,7 +51,7 @@ export default function CareersAdmin() {
     rowData: Career | null;
   }>({ open: false, mode: 0, rowData: null });
 
-  const API = `${process.env.NEXT_PUBLIC_API_BASE_URL}/careers`;
+  const API = "https://visiongreen-production.up.railway.app/api/v1/careers";
 
   // ===== LOAD DATA =====
   const loadData = async () => {

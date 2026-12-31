@@ -575,7 +575,7 @@
   background-color: $n0;
   padding: 60px 0;
   @include screen(xl) {
-    padding: 120px 0;
+    // padding: 120px 0;
   }
   background-image: url(/images/MainHomeProjectbg.jpg);
   background-repeat: no-repeat;
@@ -969,6 +969,7 @@
   }
   .footer-up {
     padding-bottom: 60px;
+    max-width: 80% !important;
     @include screen(xl) {
       padding-bottom: 120px;
     }
@@ -1045,6 +1046,7 @@
   display: block;
   margin-inline: auto;
 }
+
 .msrLogo {
   width: 3%;
   height: 3%;
