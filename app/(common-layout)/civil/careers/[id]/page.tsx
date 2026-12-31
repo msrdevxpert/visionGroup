@@ -4,9 +4,7 @@ import BrandSlider from "@/components/shared/BrandSlider";
 import Navbar from "@/components/home6/Navbar";
 
 type CareerPageProps = {
-  params: {
-    id: string;
-  };
+  params: Promise<{ id: string }>;
 };
 
 // ✅ Generate static params for SSG
@@ -22,12 +20,13 @@ export async function generateStaticParams() {
 }
 
 // ✅ Mark component as async to satisfy PageProps constraint
-const CareerDetailsPage = async ({ params }: any) => {
+const CareerDetailsPage = async ({ params }: CareerPageProps) => {
+  const { id } = await params;
   return (
     <>
       <Navbar />
       <Banner title="Career Details" bgImage="CertificateDetailsBanner.jpg" />
-      <CareerDetails careerId={params.id} />
+      <CareerDetails careerId={id} />
       <BrandSlider />
     </>
   );

@@ -39,13 +39,14 @@ export async function generateStaticParams() {
 export default async function CareerDetailsPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
+  const { id } = await params;
   return (
     <>
       <Navbar />
       <Banner title="Career Details" bgImage="CertificateDetailsBanner.jpg" />
-      <CareerDetails careerId={params.id} />
+      <CareerDetails careerId={id} />
       <BrandSlider />
     </>
   );
