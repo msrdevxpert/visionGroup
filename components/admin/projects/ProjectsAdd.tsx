@@ -457,6 +457,25 @@ const handleDownload = async (fileUri: string) => {
             />
           </div>
         </div>
+        {/* Project Status */}
+<div className="row mb-3">
+  <label className="col-md-3 form-label">Status:</label>
+  <div className="col-md-8">
+    <select
+      name="status"
+      value={formData.status}
+      onChange={handleInputChange}
+      className="form-select"
+      disabled={mode === 3 || mode === 4}
+      required
+    >
+      <option value="">Select Status</option>
+      <option value="pending">Pending</option>
+      <option value="ongoing">Ongoing</option>
+      <option value="completed">Completed</option>
+    </select>
+  </div>
+</div>
 
         {/* File Upload */}
         <div className="row mb-3">
